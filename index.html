@@ -7,26 +7,34 @@
   <style>
     :root {
       --bg-root: #191919;
-      --bg-card: #202020;
+      --bg-card: #1F1F1F;
       --bg-hover: #262626;
-      --bg-pill-muted: #262626;
-      --border-main: #2F2F2F;
-      --border-divider: #2A2A2A;
+      --bg-chip: #282828;
+      --border-main: #2E2E2E;
+      --border-divider: #292929;
       --text-primary: #F3F4F6;
-      --text-secondary: #9CA3AF;
-      --text-muted: #6B7280;
+      --text-secondary: #A1A1AA;
+      --text-muted: #71717A;
 
       --red-bg: rgba(239, 68, 68, 0.12);
-      --red-border: rgba(239, 68, 68, 0.42);
+      --red-border: rgba(239, 68, 68, 0.38);
       --red-text: #F87171;
 
       --green-bg: rgba(16, 185, 129, 0.12);
-      --green-border: rgba(16, 185, 129, 0.42);
+      --green-border: rgba(16, 185, 129, 0.38);
       --green-text: #34D399;
 
       --amber-bg: rgba(245, 158, 11, 0.12);
-      --amber-border: rgba(245, 158, 11, 0.42);
+      --amber-border: rgba(245, 158, 11, 0.38);
       --amber-text: #FBBF24;
+
+      --blue-bg: rgba(59, 130, 246, 0.12);
+      --blue-border: rgba(59, 130, 246, 0.35);
+      --blue-text: #60A5FA;
+
+      --violet-bg: rgba(168, 85, 247, 0.14);
+      --violet-border: rgba(168, 85, 247, 0.40);
+      --violet-text: #C084FC;
     }
 
     * {
@@ -50,8 +58,8 @@
       flex-direction: column;
       height: 100vh;
       max-width: 100%;
-      padding: 12px 14px;
-      gap: 10px;
+      padding: 10px 12px;
+      gap: 9px;
       background-color: var(--bg-root);
     }
 
@@ -73,7 +81,7 @@
     }
 
     .title {
-      font-size: 15px;
+      font-size: 14.5px;
       font-weight: 700;
       letter-spacing: -0.02em;
       color: #FFFFFF;
@@ -83,15 +91,21 @@
     .base-badge {
       display: inline-flex;
       align-items: center;
+      gap: 4px;
       padding: 2px 8px;
       border-radius: 5px;
-      background-color: var(--bg-pill-muted);
+      background-color: var(--bg-chip);
       border: 1px solid var(--border-main);
       color: var(--text-secondary);
       font-size: 11px;
       font-weight: 500;
       font-variant-numeric: tabular-nums;
       white-space: nowrap;
+    }
+
+    .base-badge strong {
+      color: var(--text-primary);
+      font-weight: 600;
     }
 
     .header-right {
@@ -162,7 +176,7 @@
     .summary-strip {
       display: flex;
       align-items: center;
-      gap: 7px;
+      gap: 6px;
       flex-shrink: 0;
       overflow-x: auto;
       scrollbar-width: none;
@@ -175,10 +189,10 @@
     .pill-filter {
       display: inline-flex;
       align-items: center;
-      gap: 4px;
-      padding: 3px 10px;
-      border-radius: 999px;
-      font-size: 11.5px;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-size: 11px;
       font-weight: 600;
       font-variant-numeric: tabular-nums;
       cursor: pointer;
@@ -205,14 +219,20 @@
       color: var(--amber-text);
     }
 
+    .pill-violet {
+      background-color: var(--violet-bg);
+      border: 1px solid var(--violet-border);
+      color: var(--violet-text);
+    }
+
     .pill-gray {
-      background-color: rgba(113, 113, 122, 0.14);
-      border: 1px solid rgba(113, 113, 122, 0.35);
+      background-color: rgba(113, 113, 122, 0.12);
+      border: 1px solid rgba(113, 113, 122, 0.30);
       color: #A1A1AA;
     }
 
     .pill-filter.dimmed {
-      opacity: 0.42;
+      opacity: 0.40;
     }
 
     .pill-filter.selected {
@@ -244,11 +264,11 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      padding: 8px 12px;
+      gap: 12px;
+      padding: 7px 11px;
       border-bottom: 1px solid var(--border-divider);
       transition: background-color 0.12s ease;
-      font-size: 12.5px;
+      font-size: 12px;
     }
 
     .row:last-child {
@@ -260,7 +280,7 @@
     }
 
     .row.checked {
-      opacity: 0.5;
+      opacity: 0.48;
     }
 
     .row-left {
@@ -276,10 +296,10 @@
       align-items: center;
       justify-content: center;
       gap: 3px;
-      min-width: 78px;
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-size: 11px;
+      width: 66px;
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-size: 10.5px;
       font-weight: 600;
       font-variant-numeric: tabular-nums;
       white-space: nowrap;
@@ -297,8 +317,8 @@
     .ric-badge {
       padding: 1px 5px;
       border-radius: 4px;
-      background-color: #2A2A2A;
-      color: var(--text-secondary);
+      background-color: var(--bg-chip);
+      color: var(--text-muted);
       font-size: 10.5px;
       font-weight: 500;
       white-space: nowrap;
@@ -308,27 +328,52 @@
     .row-right {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 12px;
       flex-shrink: 0;
       font-variant-numeric: tabular-nums;
+    }
+
+    .ca-tag {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5px 6px;
+      border-radius: 4px;
+      font-size: 10.5px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .ca-cash {
+      background-color: var(--blue-bg);
+      border: 1px solid var(--blue-border);
+      color: var(--blue-text);
+    }
+
+    .ca-other {
+      background-color: var(--violet-bg);
+      border: 1px solid var(--violet-border);
+      color: var(--violet-text);
     }
 
     .payout {
       display: flex;
       align-items: center;
-      gap: 5px;
+      justify-content: flex-end;
+      gap: 6px;
+      min-width: 135px;
       white-space: nowrap;
     }
 
     .event-type {
-      color: var(--text-secondary);
-      font-size: 11.5px;
+      color: var(--text-muted);
+      font-size: 11px;
     }
 
     .amount-val {
       color: var(--text-primary);
       font-weight: 600;
-      font-size: 12px;
+      font-size: 11.5px;
     }
 
     .dates {
@@ -347,6 +392,7 @@
 
     .date-label {
       color: var(--text-muted);
+      font-size: 10.5px;
     }
 
     .date-val {
@@ -364,9 +410,9 @@
       font-size: 12px;
     }
 
-    @media (max-width: 560px) {
+    @media (max-width: 640px) {
       .payout { display: none; }
-      .status-badge { min-width: 70px; font-size: 10.5px; padding: 2px 6px; }
+      .status-badge { width: 60px; font-size: 10px; }
     }
   </style>
 </head>
@@ -375,7 +421,7 @@
     <div class="header">
       <div class="header-left">
         <span class="title">해외 CA 레이더</span>
-        <span class="base-badge" id="baseDateBadge" title="">통합명세부 기준일: --/--</span>
+        <span class="base-badge" id="baseDateBadge" title="">통합명세부 기준일 <strong>--/--</strong></span>
       </div>
       <div class="header-right">
         <div class="tabs" id="tabGroup">
@@ -395,9 +441,10 @@
     </div>
 
     <div class="summary-strip" id="summaryStrip">
-      <button class="pill-filter pill-red" data-pill="ex_today">오늘 반영 Ex 0건</button>
-      <button class="pill-filter pill-green" data-pill="pay_today">오늘 반영 Pay 0건</button>
-      <button class="pill-filter pill-amber" data-pill="upcoming_week">내일·주간 예정 0건</button>
+      <button class="pill-filter pill-red" data-pill="ex_today">당일 Ex 0</button>
+      <button class="pill-filter pill-green" data-pill="pay_today">당일 Pay 0</button>
+      <button class="pill-filter pill-amber" data-pill="upcoming_week">주간 예정 0</button>
+      <button class="pill-filter pill-violet" data-pill="non_cash" style="display:none;">주식·분할 0</button>
     </div>
 
     <div class="list-container" id="listContainer">
@@ -409,51 +456,63 @@
     const RAW_URL = "https://raw.githubusercontent.com/skyfs-acc/overseas-ca-widget/main/ca_widget_data.json";
 
     const MOCK_DATA = {
-      updated_at: "2026-12-03 17:48",
-      base_date: "2026-12-02",
+      updated_at: "2026-12-03 19:10",
+      base_date: "2026-12-03",
       items: [
-        { name: "LEG IMMOBILIEN SE", ric: "LEG.DE", ex_date: "2026-12-02", record_date: "2026-12-03", pay_date: "2026-12-16", event: "Final", amount: 2.45, currency: "EUR", ratio: null, checked: false },
-        { name: "iShares 3-7Y Treasury ETF", ric: "IEI.O", ex_date: "2026-11-28", record_date: "2026-11-29", pay_date: "2026-12-02", event: "Interim", amount: 0.3648, currency: "USD", ratio: null, checked: true },
-        { name: "BRITISH LAND CO PLC", ric: "BLND.L", ex_date: "2026-12-03", record_date: "2026-12-04", pay_date: "2027-01-15", event: "Extra", amount: 0.1122, currency: "GBP", ratio: null, checked: false },
-        { name: "GAMING AND LEISURE PROP", ric: "GLPI.O", ex_date: "2026-12-04", record_date: "2026-12-04", pay_date: "2026-12-18", event: "Final", amount: 0.82, currency: "USD", ratio: null, checked: false }
+        { name: "BRITISH LAND CO PLC", ric: "BLND.L", ca_type: "Cash Div", ex_date: "2026-12-03", record_date: "2026-12-04", pay_date: "2027-01-15", event: "Interim", amount: 0.0166, currency: "GBP", ratio: null, checked: false },
+        { name: "NEWRIVER REIT PLC", ric: "NRRT.L", ca_type: "Cash Div", ex_date: "2026-12-03", record_date: "2026-12-04", pay_date: "2027-01-29", event: "Interim", amount: 0.034, currency: "GBP", ratio: null, checked: false },
+        { name: "LAND SECURITIES GROUP PLC", ric: "LAND.L", ca_type: "Cash Div", ex_date: "2026-11-26", record_date: "2026-11-27", pay_date: "2027-01-08", event: "Interim", amount: 0.061, currency: "GBP", ratio: null, checked: false }
       ]
     };
 
     let state = {
       data: null,
-      activeTab: "week",   // 'week' | 'upcoming' | 'all'
-      activePill: null     // null | 'ex_today' | 'pay_today' | 'upcoming_week'
+      activeTab: "week",
+      activePill: null
     };
 
     function getKstTodayStr() {
-      const formatter = new Intl.DateTimeFormat("en-CA", {
+      return new Intl.DateTimeFormat("en-CA", {
         timeZone: "Asia/Seoul",
         year: "numeric",
         month: "2-digit",
         day: "2-digit"
-      });
-      return formatter.format(new Date()); // YYYY-MM-DD
+      }).format(new Date());
     }
 
     function addDays(dateStr, days) {
       if (!dateStr) return "";
       const [y, m, d] = dateStr.split("-").map(Number);
-      const dt = new Date(Date.UTC(y, m - 1, d + days));
-      return dt.toISOString().slice(0, 10);
+      return new Date(Date.UTC(y, m - 1, d + days)).toISOString().slice(0, 10);
     }
 
     function diffDays(fromStr, toStr) {
       if (!fromStr || !toStr) return null;
       const [y1, m1, d1] = fromStr.split("-").map(Number);
       const [y2, m2, d2] = toStr.split("-").map(Number);
-      const t1 = Date.UTC(y1, m1 - 1, d1);
-      const t2 = Date.UTC(y2, m2 - 1, d2);
-      return Math.round((t2 - t1) / 86400000);
+      return Math.round((Date.UTC(y2, m2 - 1, d2) - Date.UTC(y1, m1 - 1, d1)) / 86400000);
     }
 
     function fmtMMDD(dateStr) {
       if (!dateStr || dateStr.length < 10) return "--/--";
       return `${dateStr.slice(5, 7)}/${dateStr.slice(8, 10)}`;
+    }
+
+    function resolveCaType(item) {
+      if (item.ca_type && String(item.ca_type).trim()) {
+        return String(item.ca_type).trim();
+      }
+      if (item.amount !== null && item.amount !== undefined && item.amount !== "") {
+        return "Cash Div";
+      }
+      if (item.ratio) {
+        return "Stock / Split";
+      }
+      return "Cash Div";
+    }
+
+    function isNonCashType(caType) {
+      return caType.toLowerCase() !== "cash div";
     }
 
     function formatPayout(item) {
@@ -477,26 +536,22 @@
     }
 
     function getBadgeInfo(item, baseDate, kstToday) {
-      const isExBase = item.ex_date === baseDate;
-      const isPayBase = item.pay_date === baseDate;
-
-      if (isExBase) {
-        return { label: "오늘 반영 Ex", cls: "pill-red" };
+      if (item.ex_date === baseDate) {
+        return { label: "당일 Ex", cls: "pill-red" };
       }
-      if (isPayBase) {
-        return { label: "오늘 반영 Pay", cls: "pill-green" };
+      if (item.pay_date === baseDate) {
+        return { label: "당일 Pay", cls: "pill-green" };
       }
       if (item.ex_date === kstToday && kstToday > baseDate) {
-        return { label: "내일 반영 Ex", cls: "pill-amber" };
+        return { label: "익일 Ex", cls: "pill-amber" };
       }
-
-      const targetDate = (item.ex_date && item.ex_date >= baseDate) ? item.ex_date : (item.pay_date || item.ex_date);
-      const d = diffDays(baseDate, targetDate);
-      if (d !== null && d > 0) {
-        return { label: `D-${d}`, cls: "pill-gray" };
+      if (item.ex_date && item.ex_date > baseDate) {
+        const d = diffDays(baseDate, item.ex_date);
+        return { label: `Ex D-${d}`, cls: "pill-amber" };
       }
-      if (d === 0) {
-        return { label: "D-Day", cls: "pill-gray" };
+      if (item.pay_date && item.pay_date > baseDate) {
+        const d = diffDays(baseDate, item.pay_date);
+        return { label: `Pay D-${d}`, cls: "pill-gray" };
       }
       return { label: "경과", cls: "pill-gray" };
     }
@@ -505,31 +560,33 @@
       const data = state.data || MOCK_DATA;
       const items = Array.isArray(data.items) ? data.items : [];
       const kstToday = getKstTodayStr();
-      const baseDate = data.base_date || addDays(kstToday, -1);
+      const baseDate = data.base_date || kstToday;
       const weekEnd = addDays(kstToday, 7);
 
-      // Update base date badge
       const baseBadge = document.getElementById("baseDateBadge");
-      baseBadge.textContent = `통합명세부 기준일: ${fmtMMDD(baseDate)}`;
+      baseBadge.innerHTML = `통합명세부 기준일 <strong>${fmtMMDD(baseDate)}</strong>`;
       baseBadge.title = `기준일: ${baseDate}${data.updated_at ? ` · 동기화: ${data.updated_at}` : ""}`;
 
-      // Summary counts
       const exTodayCount = items.filter(it => it.ex_date === baseDate).length;
       const payTodayCount = items.filter(it => it.pay_date === baseDate).length;
       const upcomingWeekCount = items.filter(it => it.ex_date && it.ex_date > baseDate && it.ex_date <= weekEnd).length;
+      const nonCashCount = items.filter(it => isNonCashType(resolveCaType(it))).length;
 
       const pills = document.querySelectorAll("#summaryStrip .pill-filter");
       pills.forEach(btn => {
         const type = btn.dataset.pill;
-        if (type === "ex_today") btn.textContent = `오늘 반영 Ex ${exTodayCount}건`;
-        if (type === "pay_today") btn.textContent = `오늘 반영 Pay ${payTodayCount}건`;
-        if (type === "upcoming_week") btn.textContent = `내일·주간 예정 ${upcomingWeekCount}건`;
+        if (type === "ex_today") btn.textContent = `당일 Ex ${exTodayCount}`;
+        if (type === "pay_today") btn.textContent = `당일 Pay ${payTodayCount}`;
+        if (type === "upcoming_week") btn.textContent = `주간 예정 ${upcomingWeekCount}`;
+        if (type === "non_cash") {
+          btn.style.display = nonCashCount > 0 ? "inline-flex" : "none";
+          btn.textContent = `주식·분할 ${nonCashCount}`;
+        }
 
         btn.classList.toggle("selected", state.activePill === type);
         btn.classList.toggle("dimmed", state.activePill !== null && state.activePill !== type);
       });
 
-      // Filter items
       let filtered = items.slice();
       if (state.activePill === "ex_today") {
         filtered = filtered.filter(it => it.ex_date === baseDate);
@@ -537,6 +594,8 @@
         filtered = filtered.filter(it => it.pay_date === baseDate);
       } else if (state.activePill === "upcoming_week") {
         filtered = filtered.filter(it => it.ex_date && it.ex_date > baseDate && it.ex_date <= weekEnd);
+      } else if (state.activePill === "non_cash") {
+        filtered = filtered.filter(it => isNonCashType(resolveCaType(it)));
       } else {
         if (state.activeTab === "week") {
           filtered = filtered.filter(it =>
@@ -551,7 +610,6 @@
         }
       }
 
-      // Sort: base_date matches pinned at top, then ex_date ascending
       filtered.sort((a, b) => {
         const aTop = (a.ex_date === baseDate || a.pay_date === baseDate) ? 0 : 1;
         const bTop = (b.ex_date === baseDate || b.pay_date === baseDate) ? 0 : 1;
@@ -569,10 +627,12 @@
         return;
       }
 
-      const checkSvg = `<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`;
+      const checkSvg = `<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`;
 
       container.innerHTML = filtered.map(item => {
         const badge = getBadgeInfo(item, baseDate, kstToday);
+        const caType = resolveCaType(item);
+        const caCls = isNonCashType(caType) ? "ca-other" : "ca-cash";
         const payoutStr = formatPayout(item);
         const eventStr = item.event ? `<span class="event-type">${escapeHtml(item.event)}</span>` : "";
         return `
@@ -585,6 +645,7 @@
               ${item.ric ? `<span class="ric-badge">${escapeHtml(item.ric)}</span>` : ""}
             </div>
             <div class="row-right">
+              <span class="ca-tag ${caCls}">${escapeHtml(caType)}</span>
               <div class="payout">
                 ${eventStr}
                 <span class="amount-val">${escapeHtml(payoutStr)}</span>
@@ -605,8 +666,7 @@
       try {
         const res = await fetch(`${RAW_URL}?t=${Date.now()}`, { cache: "no-store" });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const json = await res.json();
-        state.data = json;
+        state.data = await res.json();
       } catch (err) {
         if (!state.data) state.data = MOCK_DATA;
       } finally {
