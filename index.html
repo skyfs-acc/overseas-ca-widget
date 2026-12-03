@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>해외 CA 레이더</title>
+  <style>
+    :root {
+      --bg-root: #191919;
+      --bg-card: #202020;
+      --bg-hover: #262626;
+      --bg-pill-muted: #262626;
+      --border-main: #2F2F2F;
+      --border-divider: #2A2A2A;
+      --text-primary: #F3F4F6;
+      --text-secondary: #9CA3AF;
+      --text-muted: #6B7280;
+
+      --red-bg: rgba(239, 68, 68, 0.12);
+      --red-border: rgba(239, 68, 68, 0.42);
+      --red-text: #F87171;
+
+      --green-bg: rgba(16, 185, 129, 0.12);
+      --green-border: rgba(16, 185, 129, 0.42);
+      --green-text: #34D399;
+
+      --amber-bg: rgba(245, 158, 11, 0.12);
+      --amber-border: rgba(245, 158, 11, 0.42);
+      --amber-text: #FBBF24;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      background-color: var(--bg-root);
+      color: var(--text-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Segoe UI", Roboto, sans-serif;
+      overflow: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .widget {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      max-width: 100%;
+      padding: 12px 14px;
+      gap: 10px;
+      background-color: var(--bg-root);
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-shrink: 0;
+      flex-wrap: wrap;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .title {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #FFFFFF;
+      white-space: nowrap;
+    }
+
+    .base-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 5px;
+      background-color: var(--bg-pill-muted);
+      border: 1px solid var(--border-main);
+      color: var(--text-secondary);
+      font-size: 11px;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .tabs {
+      display: inline-flex;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-main);
+      border-radius: 6px;
+      padding: 2px;
+    }
+
+    .tab-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-secondary);
+      font-size: 11px;
+      font-weight: 500;
+      padding: 3px 8px;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .tab-btn:hover {
+      color: var(--text-primary);
+    }
+
+    .tab-btn.active {
+      background-color: #2E2E2E;
+      color: #FFFFFF;
+      font-weight: 600;
+    }
+
+    .refresh-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-main);
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .refresh-btn:hover {
+      color: #FFFFFF;
+      border-color: #444444;
+    }
+
+    .refresh-btn.spinning svg {
+      animation: spin 0.7s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Summary Strip */
+    .summary-strip {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-shrink: 0;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .summary-strip::-webkit-scrollbar {
+      display: none;
+    }
+
+    .pill-filter {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+      user-select: none;
+    }
+
+    .pill-red {
+      background-color: var(--red-bg);
+      border: 1px solid var(--red-border);
+      color: var(--red-text);
+    }
+
+    .pill-green {
+      background-color: var(--green-bg);
+      border: 1px solid var(--green-border);
+      color: var(--green-text);
+    }
+
+    .pill-amber {
+      background-color: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+      color: var(--amber-text);
+    }
+
+    .pill-gray {
+      background-color: rgba(113, 113, 122, 0.14);
+      border: 1px solid rgba(113, 113, 122, 0.35);
+      color: #A1A1AA;
+    }
+
+    .pill-filter.dimmed {
+      opacity: 0.42;
+    }
+
+    .pill-filter.selected {
+      box-shadow: 0 0 0 1px currentColor;
+    }
+
+    /* Unified List Container */
+    .list-container {
+      flex: 1;
+      min-height: 0;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-main);
+      border-radius: 8px;
+      overflow-y: auto;
+      scrollbar-width: thin;
+      scrollbar-color: #363636 transparent;
+    }
+
+    .list-container::-webkit-scrollbar {
+      width: 5px;
+    }
+
+    .list-container::-webkit-scrollbar-thumb {
+      background-color: #363636;
+      border-radius: 999px;
+    }
+
+    .row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 12px;
+      border-bottom: 1px solid var(--border-divider);
+      transition: background-color 0.12s ease;
+      font-size: 12.5px;
+    }
+
+    .row:last-child {
+      border-bottom: none;
+    }
+
+    .row:hover {
+      background-color: var(--bg-hover);
+    }
+
+    .row.checked {
+      opacity: 0.5;
+    }
+
+    .row-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      min-width: 78px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .stock-name {
+      font-weight: 600;
+      color: var(--text-primary);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .ric-badge {
+      padding: 1px 5px;
+      border-radius: 4px;
+      background-color: #2A2A2A;
+      color: var(--text-secondary);
+      font-size: 10.5px;
+      font-weight: 500;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .row-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-shrink: 0;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .payout {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+    }
+
+    .event-type {
+      color: var(--text-secondary);
+      font-size: 11.5px;
+    }
+
+    .amount-val {
+      color: var(--text-primary);
+      font-weight: 600;
+      font-size: 12px;
+    }
+
+    .dates {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11.5px;
+      white-space: nowrap;
+    }
+
+    .date-pair {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .date-label {
+      color: var(--text-muted);
+    }
+
+    .date-val {
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+
+    .empty-state {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+      min-height: 120px;
+      color: var(--text-muted);
+      font-size: 12px;
+    }
+
+    @media (max-width: 560px) {
+      .payout { display: none; }
+      .status-badge { min-width: 70px; font-size: 10.5px; padding: 2px 6px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="widget">
+    <div class="header">
+      <div class="header-left">
+        <span class="title">해외 CA 레이더</span>
+        <span class="base-badge" id="baseDateBadge" title="">통합명세부 기준일: --/--</span>
+      </div>
+      <div class="header-right">
+        <div class="tabs" id="tabGroup">
+          <button class="tab-btn active" data-tab="week">오늘·이번주</button>
+          <button class="tab-btn" data-tab="upcoming">예정 전체</button>
+          <button class="tab-btn" data-tab="all">전체</button>
+        </div>
+        <button class="refresh-btn" id="refreshBtn" title="새로고침" aria-label="새로고침">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+            <path d="M3 3v5h5"/>
+            <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/>
+            <path d="M16 16h5v5"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="summary-strip" id="summaryStrip">
+      <button class="pill-filter pill-red" data-pill="ex_today">오늘 반영 Ex 0건</button>
+      <button class="pill-filter pill-green" data-pill="pay_today">오늘 반영 Pay 0건</button>
+      <button class="pill-filter pill-amber" data-pill="upcoming_week">내일·주간 예정 0건</button>
+    </div>
+
+    <div class="list-container" id="listContainer">
+      <div class="empty-state">데이터를 불러오는 중...</div>
+    </div>
+  </div>
+
+  <script>
+    const RAW_URL = "https://raw.githubusercontent.com/skyfs-acc/overseas-ca-widget/main/ca_widget_data.json";
+
+    const MOCK_DATA = {
+      updated_at: "2026-12-03 17:48",
+      base_date: "2026-12-02",
+      items: [
+        { name: "LEG IMMOBILIEN SE", ric: "LEG.DE", ex_date: "2026-12-02", record_date: "2026-12-03", pay_date: "2026-12-16", event: "Final", amount: 2.45, currency: "EUR", ratio: null, checked: false },
+        { name: "iShares 3-7Y Treasury ETF", ric: "IEI.O", ex_date: "2026-11-28", record_date: "2026-11-29", pay_date: "2026-12-02", event: "Interim", amount: 0.3648, currency: "USD", ratio: null, checked: true },
+        { name: "BRITISH LAND CO PLC", ric: "BLND.L", ex_date: "2026-12-03", record_date: "2026-12-04", pay_date: "2027-01-15", event: "Extra", amount: 0.1122, currency: "GBP", ratio: null, checked: false },
+        { name: "GAMING AND LEISURE PROP", ric: "GLPI.O", ex_date: "2026-12-04", record_date: "2026-12-04", pay_date: "2026-12-18", event: "Final", amount: 0.82, currency: "USD", ratio: null, checked: false }
+      ]
+    };
+
+    let state = {
+      data: null,
+      activeTab: "week",   // 'week' | 'upcoming' | 'all'
+      activePill: null     // null | 'ex_today' | 'pay_today' | 'upcoming_week'
+    };
+
+    function getKstTodayStr() {
+      const formatter = new Intl.DateTimeFormat("en-CA", {
+        timeZone: "Asia/Seoul",
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit"
+      });
+      return formatter.format(new Date()); // YYYY-MM-DD
+    }
+
+    function addDays(dateStr, days) {
+      if (!dateStr) return "";
+      const [y, m, d] = dateStr.split("-").map(Number);
+      const dt = new Date(Date.UTC(y, m - 1, d + days));
+      return dt.toISOString().slice(0, 10);
+    }
+
+    function diffDays(fromStr, toStr) {
+      if (!fromStr || !toStr) return null;
+      const [y1, m1, d1] = fromStr.split("-").map(Number);
+      const [y2, m2, d2] = toStr.split("-").map(Number);
+      const t1 = Date.UTC(y1, m1 - 1, d1);
+      const t2 = Date.UTC(y2, m2 - 1, d2);
+      return Math.round((t2 - t1) / 86400000);
+    }
+
+    function fmtMMDD(dateStr) {
+      if (!dateStr || dateStr.length < 10) return "--/--";
+      return `${dateStr.slice(5, 7)}/${dateStr.slice(8, 10)}`;
+    }
+
+    function formatPayout(item) {
+      if (item.amount !== null && item.amount !== undefined && item.amount !== "") {
+        const num = Number(item.amount);
+        const formatted = Number.isFinite(num) ? parseFloat(num.toFixed(6)).toString() : item.amount;
+        return `${formatted} ${item.currency || ""}`.trim();
+      }
+      if (item.ratio) {
+        return String(item.ratio);
+      }
+      return "-";
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function getBadgeInfo(item, baseDate, kstToday) {
+      const isExBase = item.ex_date === baseDate;
+      const isPayBase = item.pay_date === baseDate;
+
+      if (isExBase) {
+        return { label: "오늘 반영 Ex", cls: "pill-red" };
+      }
+      if (isPayBase) {
+        return { label: "오늘 반영 Pay", cls: "pill-green" };
+      }
+      if (item.ex_date === kstToday && kstToday > baseDate) {
+        return { label: "내일 반영 Ex", cls: "pill-amber" };
+      }
+
+      const targetDate = (item.ex_date && item.ex_date >= baseDate) ? item.ex_date : (item.pay_date || item.ex_date);
+      const d = diffDays(baseDate, targetDate);
+      if (d !== null && d > 0) {
+        return { label: `D-${d}`, cls: "pill-gray" };
+      }
+      if (d === 0) {
+        return { label: "D-Day", cls: "pill-gray" };
+      }
+      return { label: "경과", cls: "pill-gray" };
+    }
+
+    function render() {
+      const data = state.data || MOCK_DATA;
+      const items = Array.isArray(data.items) ? data.items : [];
+      const kstToday = getKstTodayStr();
+      const baseDate = data.base_date || addDays(kstToday, -1);
+      const weekEnd = addDays(kstToday, 7);
+
+      // Update base date badge
+      const baseBadge = document.getElementById("baseDateBadge");
+      baseBadge.textContent = `통합명세부 기준일: ${fmtMMDD(baseDate)}`;
+      baseBadge.title = `기준일: ${baseDate}${data.updated_at ? ` · 동기화: ${data.updated_at}` : ""}`;
+
+      // Summary counts
+      const exTodayCount = items.filter(it => it.ex_date === baseDate).length;
+      const payTodayCount = items.filter(it => it.pay_date === baseDate).length;
+      const upcomingWeekCount = items.filter(it => it.ex_date && it.ex_date > baseDate && it.ex_date <= weekEnd).length;
+
+      const pills = document.querySelectorAll("#summaryStrip .pill-filter");
+      pills.forEach(btn => {
+        const type = btn.dataset.pill;
+        if (type === "ex_today") btn.textContent = `오늘 반영 Ex ${exTodayCount}건`;
+        if (type === "pay_today") btn.textContent = `오늘 반영 Pay ${payTodayCount}건`;
+        if (type === "upcoming_week") btn.textContent = `내일·주간 예정 ${upcomingWeekCount}건`;
+
+        btn.classList.toggle("selected", state.activePill === type);
+        btn.classList.toggle("dimmed", state.activePill !== null && state.activePill !== type);
+      });
+
+      // Filter items
+      let filtered = items.slice();
+      if (state.activePill === "ex_today") {
+        filtered = filtered.filter(it => it.ex_date === baseDate);
+      } else if (state.activePill === "pay_today") {
+        filtered = filtered.filter(it => it.pay_date === baseDate);
+      } else if (state.activePill === "upcoming_week") {
+        filtered = filtered.filter(it => it.ex_date && it.ex_date > baseDate && it.ex_date <= weekEnd);
+      } else {
+        if (state.activeTab === "week") {
+          filtered = filtered.filter(it =>
+            (it.ex_date && it.ex_date >= baseDate && it.ex_date <= weekEnd) ||
+            (it.pay_date && it.pay_date >= baseDate && it.pay_date <= weekEnd)
+          );
+        } else if (state.activeTab === "upcoming") {
+          filtered = filtered.filter(it =>
+            (it.ex_date && it.ex_date >= baseDate) ||
+            (it.pay_date && it.pay_date >= baseDate)
+          );
+        }
+      }
+
+      // Sort: base_date matches pinned at top, then ex_date ascending
+      filtered.sort((a, b) => {
+        const aTop = (a.ex_date === baseDate || a.pay_date === baseDate) ? 0 : 1;
+        const bTop = (b.ex_date === baseDate || b.pay_date === baseDate) ? 0 : 1;
+        if (aTop !== bTop) return aTop - bTop;
+
+        const aEx = a.ex_date || "9999-12-31";
+        const bEx = b.ex_date || "9999-12-31";
+        if (aEx !== bEx) return aEx.localeCompare(bEx);
+        return (a.name || "").localeCompare(b.name || "");
+      });
+
+      const container = document.getElementById("listContainer");
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="empty-state">표시할 해외 CA 일정이 없습니다.</div>`;
+        return;
+      }
+
+      const checkSvg = `<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`;
+
+      container.innerHTML = filtered.map(item => {
+        const badge = getBadgeInfo(item, baseDate, kstToday);
+        const payoutStr = formatPayout(item);
+        const eventStr = item.event ? `<span class="event-type">${escapeHtml(item.event)}</span>` : "";
+        return `
+          <div class="row ${item.checked ? "checked" : ""}">
+            <div class="row-left">
+              <span class="status-badge ${badge.cls}">
+                ${escapeHtml(badge.label)}${item.checked ? checkSvg : ""}
+              </span>
+              <span class="stock-name" title="${escapeHtml(item.name)}">${escapeHtml(item.name)}</span>
+              ${item.ric ? `<span class="ric-badge">${escapeHtml(item.ric)}</span>` : ""}
+            </div>
+            <div class="row-right">
+              <div class="payout">
+                ${eventStr}
+                <span class="amount-val">${escapeHtml(payoutStr)}</span>
+              </div>
+              <div class="dates">
+                <span class="date-pair"><span class="date-label">Ex</span><span class="date-val">${fmtMMDD(item.ex_date)}</span></span>
+                <span class="date-pair"><span class="date-label">Pay</span><span class="date-val">${fmtMMDD(item.pay_date)}</span></span>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    async function loadData() {
+      const btn = document.getElementById("refreshBtn");
+      btn.classList.add("spinning");
+      try {
+        const res = await fetch(`${RAW_URL}?t=${Date.now()}`, { cache: "no-store" });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const json = await res.json();
+        state.data = json;
+      } catch (err) {
+        if (!state.data) state.data = MOCK_DATA;
+      } finally {
+        render();
+        setTimeout(() => btn.classList.remove("spinning"), 300);
+      }
+    }
+
+    document.getElementById("tabGroup").addEventListener("click", (e) => {
+      const btn = e.target.closest(".tab-btn");
+      if (!btn) return;
+      state.activeTab = btn.dataset.tab;
+      state.activePill = null;
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b === btn));
+      render();
+    });
+
+    document.getElementById("summaryStrip").addEventListener("click", (e) => {
+      const pill = e.target.closest(".pill-filter");
+      if (!pill) return;
+      const clicked = pill.dataset.pill;
+      state.activePill = (state.activePill === clicked) ? null : clicked;
+      render();
+    });
+
+    document.getElementById("refreshBtn").addEventListener("click", loadData);
+
+    loadData();
+  </script>
+</body>
+</html>
