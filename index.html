@@ -133,3 +133,605 @@
       border-radius: 4px;
       cursor: pointer;
       transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .tab-btn:hover {
+      color: var(--text-primary);
+    }
+
+    .tab-btn.active {
+      background-color: #2E2E2E;
+      color: #FFFFFF;
+      font-weight: 600;
+    }
+
+    .refresh-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-main);
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .refresh-btn:hover {
+      color: #FFFFFF;
+      border-color: #444444;
+    }
+
+    .refresh-btn.spinning svg {
+      animation: spin 0.7s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Summary Strip */
+    .summary-strip {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .summary-strip::-webkit-scrollbar {
+      display: none;
+    }
+
+    .pill-filter {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+      user-select: none;
+    }
+
+    .pill-red {
+      background-color: var(--red-bg);
+      border: 1px solid var(--red-border);
+      color: var(--red-text);
+    }
+
+    .pill-green {
+      background-color: var(--green-bg);
+      border: 1px solid var(--green-border);
+      color: var(--green-text);
+    }
+
+    .pill-amber {
+      background-color: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.38);
+      color: var(--amber-text);
+    }
+
+    .pill-gray {
+      background-color: rgba(113, 113, 122, 0.12);
+      border: 1px solid rgba(113, 113, 122, 0.30);
+      color: #A1A1AA;
+    }
+
+    .pill-filter.dimmed {
+      opacity: 0.40;
+    }
+
+    .pill-filter.selected {
+      box-shadow: 0 0 0 1px currentColor;
+    }
+
+    /* Unified List Container */
+    .list-container {
+      flex: 1;
+      min-height: 0;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-main);
+      border-radius: 8px;
+      overflow-y: auto;
+      scrollbar-width: thin;
+      scrollbar-color: #363636 transparent;
+    }
+
+    .list-container::-webkit-scrollbar {
+      width: 5px;
+    }
+
+    .list-container::-webkit-scrollbar-thumb {
+      background-color: #363636;
+      border-radius: 999px;
+    }
+
+    .row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 8px 11px;
+      border-bottom: 1px solid var(--border-divider);
+      transition: background-color 0.12s ease;
+      font-size: 12.5px;
+      position: relative;
+    }
+
+    .row:last-child {
+      border-bottom: none;
+    }
+
+    .row:hover {
+      background-color: var(--bg-hover);
+    }
+
+    .row.checked {
+      opacity: 0.48;
+    }
+
+    .row-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    /* 2안: 세로 컬러 바 */
+    .status-bar {
+      width: 3px;
+      height: 16px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    .bar-red { background-color: var(--red-bar); }
+    .bar-green { background-color: var(--green-bar); }
+    .bar-amber { background-color: var(--amber-bar); }
+    .bar-gray { background-color: var(--gray-bar); }
+
+    /* ISIN 뱃지 */
+    .isin-badge {
+      font-family: SFMono-Regular, Consolas, "Liberation Mono", Menlo, monospace;
+      font-size: 10px;
+      font-weight: 500;
+      padding: 1.5px 5px;
+      border-radius: 4px;
+      background-color: #1A1A1A;
+      color: var(--text-muted);
+      border: 1px solid #282828;
+      flex-shrink: 0;
+      letter-spacing: 0.02em;
+    }
+
+    .stock-name {
+      font-weight: 600;
+      font-size: 13.5px; /* 종목명 약간 키움 */
+      color: var(--text-primary);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .ric-badge {
+      padding: 1px 5px;
+      border-radius: 4px;
+      background-color: var(--bg-chip);
+      color: var(--text-muted);
+      font-size: 10.5px;
+      font-weight: 500;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .row-right {
+      display: flex;
+      align-items: center;
+      gap: 16px; /* 우측 간격 여유 있게 조정 */
+      flex-shrink: 0;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .ca-tag {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5px 6px;
+      border-radius: 4px;
+      font-size: 10.5px;
+      font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .ca-cash {
+      background-color: var(--blue-bg);
+      border: 1px solid var(--blue-border);
+      color: var(--blue-text);
+    }
+
+    .ca-other {
+      background-color: var(--violet-bg);
+      border: 1px solid var(--violet-border);
+      color: var(--violet-text);
+    }
+
+    .payout {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 6px;
+      min-width: 155px; /* 넓이 확보 */
+      white-space: nowrap;
+    }
+
+    .event-type {
+      color: var(--text-muted);
+      font-size: 11px;
+    }
+
+    /* 주당배당금 폰트 14px로 확대 */
+    .amount-val {
+      color: var(--text-primary);
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    /* Ex/Pay 날짜 폰트 13.5px로 확대 */
+    .dates {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      white-space: nowrap;
+    }
+
+    .date-pair {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    /* 당일 강조는 은은한 배경으로 변경 */
+    .date-today-ex {
+      background-color: rgba(239, 68, 68, 0.12);
+      border: 1px solid rgba(239, 68, 68, 0.28);
+      color: #F87171;
+    }
+
+    .date-today-pay {
+      background-color: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.28);
+      color: #34D399;
+    }
+
+    .date-label {
+      color: var(--text-muted);
+      font-size: 11px;
+      font-weight: 500;
+    }
+
+    .date-val {
+      color: var(--text-primary);
+      font-weight: 600;
+      font-size: 13.5px;
+    }
+
+    .date-today-ex .date-label { color: rgba(248, 113, 113, 0.7); }
+    .date-today-ex .date-val { color: #FFFFFF; }
+    .date-today-pay .date-label { color: rgba(52, 211, 153, 0.7); }
+    .date-today-pay .date-val { color: #FFFFFF; }
+
+    .empty-state {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+      min-height: 120px;
+      color: var(--text-muted);
+      font-size: 12px;
+    }
+
+    @media (max-width: 680px) {
+      .isin-badge { display: none; } /* 모바일 가로 좁을 때 ISIN 생략 */
+    }
+
+    @media (max-width: 580px) {
+      .payout { display: none; }
+      .dates { font-size: 12px; }
+      .date-val { font-size: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="widget">
+    <div class="header">
+      <div class="header-left">
+        <span class="title">해외 CA 레이더</span>
+        <span class="base-badge" id="baseDateBadge" title="">통합명세부 기준일 <strong>--/--</strong></span>
+      </div>
+      <div class="header-right">
+        <div class="tabs" id="tabGroup">
+          <button class="tab-btn active" data-tab="week">오늘·이번주</button>
+          <button class="tab-btn" data-tab="upcoming">예정 전체</button>
+          <button class="tab-btn" data-tab="all">전체</button>
+        </div>
+        <button class="refresh-btn" id="refreshBtn" title="새로고침" aria-label="새로고침">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+            <path d="M3 3v5h5"/>
+            <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/>
+            <path d="M16 16h5v5"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="summary-strip" id="summaryStrip">
+      <button class="pill-filter pill-red" data-pill="ex_today">당일 Ex 0</button>
+      <button class="pill-filter pill-green" data-pill="pay_today">당일 Pay 0</button>
+      <button class="pill-filter pill-amber" data-pill="upcoming_week">주간 예정 0</button>
+      <button class="pill-filter pill-violet" data-pill="non_cash" style="display:none;">주식·분할 0</button>
+    </div>
+
+    <div class="list-container" id="listContainer">
+      <div class="empty-state">데이터를 불러오는 중...</div>
+    </div>
+  </div>
+
+  <script>
+    const RAW_URL = "https://raw.githubusercontent.com/skyfs-acc/overseas-ca-widget/main/ca_widget_data.json";
+
+    const MOCK_DATA = {
+      updated_at: "2026-12-03 19:10",
+      base_date: "2026-12-03",
+      items: [
+        { name: "BRITISH LAND CO PLC", ric: "BLND.L", isin: "GB0001367019", ca_type: "Cash Div", ex_date: "2026-12-03", record_date: "2026-12-04", pay_date: "2027-01-15", event: "Interim", amount: 0.0166, currency: "GBP", ratio: null, checked: false },
+        { name: "NEWRIVER REIT PLC", ric: "NRRT.L", isin: "GB00BD7TCH57", ca_type: "Cash Div", ex_date: "2026-12-03", record_date: "2026-12-04", pay_date: "2027-01-29", event: "Interim", amount: 0.034, currency: "GBP", ratio: null, checked: false },
+        { name: "LAND SECURITIES GROUP PLC", ric: "LAND.L", isin: "GB00BYW0QD14", ca_type: "Cash Div", ex_date: "2026-11-26", record_date: "2026-11-27", pay_date: "2027-01-08", event: "Interim", amount: 0.061, currency: "GBP", ratio: null, checked: false }
+      ]
+    };
+
+    let state = {
+      data: null,
+      activeTab: "week",
+      activePill: null
+    };
+
+    function getKstTodayStr() {
+      return new Intl.DateTimeFormat("en-CA", {
+        timeZone: "Asia/Seoul",
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit"
+      }).format(new Date());
+    }
+
+    function addDays(dateStr, days) {
+      if (!dateStr) return "";
+      const [y, m, d] = dateStr.split("-").map(Number);
+      return new Date(Date.UTC(y, m - 1, d + days)).toISOString().slice(0, 10);
+    }
+
+    function diffDays(fromStr, toStr) {
+      if (!fromStr || !toStr) return null;
+      const [y1, m1, d1] = fromStr.split("-").map(Number);
+      const [y2, m2, d2] = toStr.split("-").map(Number);
+      return Math.round((Date.UTC(y2, m2 - 1, d2) - Date.UTC(y1, m1 - 1, d1)) / 86400000);
+    }
+
+    function fmtMMDD(dateStr) {
+      if (!dateStr || dateStr.length < 10) return "--/--";
+      return `${dateStr.slice(5, 7)}/${dateStr.slice(8, 10)}`;
+    }
+
+    function resolveCaType(item) {
+      if (item.ca_type && String(item.ca_type).trim()) {
+        return String(item.ca_type).trim();
+      }
+      if (item.amount !== null && item.amount !== undefined && item.amount !== "") {
+        return "Cash Div";
+      }
+      if (item.ratio) {
+        return "Stock / Split";
+      }
+      return "Cash Div";
+    }
+
+    function isNonCashType(caType) {
+      return caType.toLowerCase() !== "cash div";
+    }
+
+    function formatPayout(item) {
+      if (item.amount !== null && item.amount !== undefined && item.amount !== "") {
+        const num = Number(item.amount);
+        const formatted = Number.isFinite(num) ? parseFloat(num.toFixed(6)).toString() : item.amount;
+        return `${formatted} ${item.currency || ""}`.trim();
+      }
+      if (item.ratio) {
+        return String(item.ratio);
+      }
+      return "-";
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    // 2안 세로 바 클래스 반환
+    function getBarColorClass(item, baseDate, kstToday) {
+      if (item.ex_date === baseDate) return "bar-red";
+      if (item.pay_date === baseDate) return "bar-green";
+      if (item.ex_date === kstToday && kstToday > baseDate) return "bar-amber";
+      if (item.ex_date && item.ex_date > baseDate) return "bar-amber";
+      return "bar-gray";
+    }
+
+    function render() {
+      const data = state.data || MOCK_DATA;
+      const items = Array.isArray(data.items) ? data.items : [];
+      const kstToday = getKstTodayStr();
+      const baseDate = data.base_date || kstToday;
+      const weekEnd = addDays(kstToday, 7);
+
+      const baseBadge = document.getElementById("baseDateBadge");
+      baseBadge.innerHTML = `통합명세부 기준일 <strong>${fmtMMDD(baseDate)}</strong>`;
+      baseBadge.title = `기준일: ${baseDate}${data.updated_at ? ` · 동기화: ${data.updated_at}` : ""}`;
+
+      const exTodayCount = items.filter(it => it.ex_date === baseDate).length;
+      const payTodayCount = items.filter(it => it.pay_date === baseDate).length;
+      const upcomingWeekCount = items.filter(it => it.ex_date && it.ex_date > baseDate && it.ex_date <= weekEnd).length;
+      const nonCashCount = items.filter(it => isNonCashType(resolveCaType(it))).length;
+
+      const pills = document.querySelectorAll("#summaryStrip .pill-filter");
+      pills.forEach(btn => {
+        const type = btn.dataset.pill;
+        if (type === "ex_today") btn.textContent = `당일 Ex ${exTodayCount}`;
+        if (type === "pay_today") btn.textContent = `당일 Pay ${payTodayCount}`;
+        if (type === "upcoming_week") btn.textContent = `주간 예정 ${upcomingWeekCount}`;
+        if (type === "non_cash") {
+          btn.style.display = nonCashCount > 0 ? "inline-flex" : "none";
+          btn.textContent = `주식·분할 ${nonCashCount}`;
+        }
+
+        btn.classList.toggle("selected", state.activePill === type);
+        btn.classList.toggle("dimmed", state.activePill !== null && state.activePill !== type);
+      });
+
+      let filtered = items.slice();
+      if (state.activePill === "ex_today") {
+        filtered = filtered.filter(it => it.ex_date === baseDate);
+      } else if (state.activePill === "pay_today") {
+        filtered = filtered.filter(it => it.pay_date === baseDate);
+      } else if (state.activePill === "upcoming_week") {
+        filtered = filtered.filter(it => it.ex_date && it.ex_date > baseDate && it.ex_date <= weekEnd);
+      } else if (state.activePill === "non_cash") {
+        filtered = filtered.filter(it => isNonCashType(resolveCaType(it)));
+      } else {
+        if (state.activeTab === "week") {
+          filtered = filtered.filter(it =>
+            (it.ex_date && it.ex_date >= baseDate && it.ex_date <= weekEnd) ||
+            (it.pay_date && it.pay_date >= baseDate && it.pay_date <= weekEnd)
+          );
+        } else if (state.activeTab === "upcoming") {
+          filtered = filtered.filter(it =>
+            (it.ex_date && it.ex_date >= baseDate) ||
+            (it.pay_date && it.pay_date >= baseDate)
+          );
+        }
+      }
+
+      filtered.sort((a, b) => {
+        const aTop = (a.ex_date === baseDate || a.pay_date === baseDate) ? 0 : 1;
+        const bTop = (b.ex_date === baseDate || b.pay_date === baseDate) ? 0 : 1;
+        if (aTop !== bTop) return aTop - bTop;
+
+        const aEx = a.ex_date || "9999-12-31";
+        const bEx = b.ex_date || "9999-12-31";
+        if (aEx !== bEx) return aEx.localeCompare(bEx);
+        return (a.name || "").localeCompare(b.name || "");
+      });
+
+      const container = document.getElementById("listContainer");
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="empty-state">표시할 해외 CA 일정이 없습니다.</div>`;
+        return;
+      }
+
+      const checkSvg = `<svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="margin-left: 2px;"><polyline points="20 6 9 17 4 12"/></svg>`;
+
+      container.innerHTML = filtered.map(item => {
+        const barCls = getBarColorClass(item, baseDate, kstToday);
+        const caType = resolveCaType(item);
+        const caCls = isNonCashType(caType) ? "ca-other" : "ca-cash";
+        const payoutStr = formatPayout(item);
+        const eventStr = item.event ? `<span class="event-type">${escapeHtml(item.event)}</span>` : "";
+
+        // 당일 여부 확인하여 클래스 분기
+        const isExToday = item.ex_date === baseDate;
+        const isPayToday = item.pay_date === baseDate;
+        const exClass = isExToday ? "date-today-ex" : "";
+        const payClass = isPayToday ? "date-today-pay" : "";
+
+        // ISIN 뱃지 마크업
+        const isinMarkup = item.isin ? `<span class="isin-badge">${escapeHtml(item.isin)}</span>` : `<span class="isin-badge" style="opacity: 0.4;">No ISIN</span>`;
+
+        return `
+          <div class="row ${item.checked ? "checked" : ""}">
+            <div class="row-left">
+              <span class="status-bar ${barCls}"></span>
+              ${isinMarkup}
+              <span class="stock-name" title="${escapeHtml(item.name)}">${escapeHtml(item.name)}</span>
+              ${item.ric ? `<span class="ric-badge">${escapeHtml(item.ric)}</span>` : ""}
+            </div>
+            <div class="row-right">
+              <span class="ca-tag ${caCls}">${escapeHtml(caType)}</span>
+              <div class="payout">
+                ${eventStr}
+                <span class="amount-val">${escapeHtml(payoutStr)}</span>
+              </div>
+              <div class="dates">
+                <span class="date-pair ${exClass}"><span class="date-label">Ex</span><span class="date-val">${fmtMMDD(item.ex_date)}</span></span>
+                <span class="date-pair ${payClass}"><span class="date-label">Pay</span><span class="date-val">${fmtMMDD(item.pay_date)}</span></span>
+                ${item.checked ? checkSvg : ""}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    async function loadData() {
+      const btn = document.getElementById("refreshBtn");
+      btn.classList.add("spinning");
+      try {
+        const res = await fetch(`${RAW_URL}?t=${Date.now()}`, { cache: "no-store" });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        state.data = await res.json();
+      } catch (err) {
+        if (!state.data) state.data = MOCK_DATA;
+      } finally {
+        render();
+        setTimeout(() => btn.classList.remove("spinning"), 300);
+      }
+    }
+
+    document.getElementById("tabGroup").addEventListener("click", (e) => {
+      const btn = e.target.closest(".tab-btn");
+      if (!btn) return;
+      state.activeTab = btn.dataset.tab;
+      state.activePill = null;
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b === btn));
+      render();
+    });
+
+    document.getElementById("summaryStrip").addEventListener("click", (e) => {
+      const pill = e.target.closest(".pill-filter");
+      if (!pill) return;
+      const clicked = pill.dataset.pill;
+      state.activePill = (state.activePill === clicked) ? null : clicked;
+      render();
+    });
+
+    document.getElementById("refreshBtn").addEventListener("click", loadData);
+
+    loadData();
+  </script>
+</body>
+</html>
