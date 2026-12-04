@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>해외 CA 레이더</title>
+  <title>해외 CA </title>
   <style>
     :root {
       --bg-root: #191919;
@@ -28,6 +28,8 @@
       --green-bg: rgba(16, 185, 129, 0.12);
       --green-border: rgba(16, 185, 129, 0.38);
       --green-text: #34D399;
+
+      --amber-text: #FBBF24;
 
       --blue-bg: rgba(59, 130, 246, 0.12);
       --blue-border: rgba(59, 130, 246, 0.35);
@@ -64,14 +66,13 @@
       background-color: var(--bg-root);
     }
 
-    /* Header */
+    /* Header (1줄: 타이틀 + 기준일 + 링크/새로고침) */
     .header {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
       flex-shrink: 0;
-      flex-wrap: wrap;
     }
 
     .header-left {
@@ -141,49 +142,20 @@
       to { transform: rotate(360deg); }
     }
 
-    .header-right {
+    /* Controls Row (2줄: 좌측 요약 필터 + 우측 기간 탭 동일 높이 정렬) */
+    .controls-row {
       display: flex;
       align-items: center;
-      gap: 6px;
+      justify-content: space-between;
+      gap: 8px;
+      flex-shrink: 0;
+      flex-wrap: wrap;
     }
 
-    .tabs {
-      display: inline-flex;
-      background-color: var(--bg-card);
-      border: 1px solid var(--border-main);
-      border-radius: 6px;
-      padding: 2px;
-    }
-
-    .tab-btn {
-      background: transparent;
-      border: none;
-      color: var(--text-secondary);
-      font-size: 11px;
-      font-weight: 500;
-      padding: 3px 8px;
-      border-radius: 4px;
-      cursor: pointer;
-      transition: all 0.15s ease;
-      white-space: nowrap;
-    }
-
-    .tab-btn:hover {
-      color: var(--text-primary);
-    }
-
-    .tab-btn.active {
-      background-color: #2E2E2E;
-      color: #FFFFFF;
-      font-weight: 600;
-    }
-
-    /* Summary Strip */
     .summary-strip {
       display: flex;
       align-items: center;
       gap: 6px;
-      flex-shrink: 0;
       overflow-x: auto;
       scrollbar-width: none;
     }
@@ -196,7 +168,8 @@
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      padding: 3px 9px;
+      height: 24px;
+      padding: 0 9px;
       border-radius: 6px;
       font-size: 11px;
       font-weight: 600;
@@ -237,6 +210,43 @@
 
     .pill-filter.selected {
       box-shadow: 0 0 0 1px currentColor;
+    }
+
+    .tabs {
+      display: inline-flex;
+      align-items: center;
+      height: 24px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-main);
+      border-radius: 6px;
+      padding: 2px;
+      flex-shrink: 0;
+    }
+
+    .tab-btn {
+      display: inline-flex;
+      align-items: center;
+      height: 100%;
+      background: transparent;
+      border: none;
+      color: var(--text-secondary);
+      font-size: 11px;
+      font-weight: 500;
+      padding: 0 8px;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .tab-btn:hover {
+      color: var(--text-primary);
+    }
+
+    .tab-btn.active {
+      background-color: #2E2E2E;
+      color: #FFFFFF;
+      font-weight: 600;
     }
 
     /* Unified List Container */
@@ -507,7 +517,7 @@
   <div class="widget">
     <div class="header">
       <div class="header-left">
-        <span class="title">해외 CA 레이더</span>
+        <span class="title">해외 CA </span>
         <span class="base-badge" id="baseDateBadge" title="">통합명세부 기준일 <strong>--/--</strong></span>
         <a class="icon-btn" id="openPageLink" href="https://skyfs-acc.github.io/overseas-ca-widget/" target="_blank" rel="noopener noreferrer" title="새 탭에서 전체 페이지 열기" aria-label="새 탭에서 전체 페이지 열기">
           <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
@@ -525,20 +535,20 @@
           </svg>
         </button>
       </div>
-      <div class="header-right">
-        <div class="tabs" id="tabGroup">
-          <button class="tab-btn active" data-tab="week">오늘·이번주</button>
-          <button class="tab-btn" data-tab="upcoming">예정 전체</button>
-          <button class="tab-btn" data-tab="all">전체</button>
-        </div>
-      </div>
     </div>
 
-    <div class="summary-strip" id="summaryStrip">
-      <button class="pill-filter pill-red" data-pill="ex_today">당일 Ex 0</button>
-      <button class="pill-filter pill-green" data-pill="pay_today">당일 Pay 0</button>
-      <button class="pill-filter pill-amber" data-pill="upcoming_week">주간 예정 0</button>
-      <button class="pill-filter pill-violet" data-pill="non_cash" style="display:none;">주식·분할 0</button>
+    <div class="controls-row">
+      <div class="summary-strip" id="summaryStrip">
+        <button class="pill-filter pill-red" data-pill="ex_today">당일 Ex 0</button>
+        <button class="pill-filter pill-green" data-pill="pay_today">당일 Pay 0</button>
+        <button class="pill-filter pill-amber" data-pill="upcoming_week">주간 예정 0</button>
+        <button class="pill-filter pill-violet" data-pill="non_cash" style="display:none;">주식·분할 0</button>
+      </div>
+      <div class="tabs" id="tabGroup">
+        <button class="tab-btn active" data-tab="week">오늘·이번주</button>
+        <button class="tab-btn" data-tab="upcoming">예정 전체</button>
+        <button class="tab-btn" data-tab="all">전체</button>
+      </div>
     </div>
 
     <div class="list-container" id="listContainer">
@@ -551,12 +561,12 @@
     const DEFAULT_PAGE_URL = "https://skyfs-acc.github.io/overseas-ca-widget/";
 
     const MOCK_DATA = {
-      updated_at: "2026-12-04 11:03",
+      updated_at: "2026-12-04 12:30",
       base_date: "2026-12-03",
       items: [
-        { name: "BRITISH LAND CO PLC", ric: "BLND.L", isin: "GB0001367019", fund_codes: ["500111", "500112"], ca_type: "Cash Div", ex_date: "2026-12-03", record_date: "2026-12-04", pay_date: "2027-01-15", event: "Interim", amount: 0.0166, currency: "GBP", ratio: null, checked: false },
-        { name: "BRITISH LAND CO PLC", ric: "BLND.L", isin: "GB0001367019", fund_codes: ["500111", "500112"], ca_type: "Cash Div", ex_date: "2026-12-03", record_date: "2026-12-04", pay_date: "2027-01-15", event: "Extra", amount: 0.1122, currency: "GBP", ratio: null, checked: false },
-        { name: "NEWRIVER REIT PLC", ric: "NRRT.L", isin: "GB00BD7TCH57", fund_codes: ["500111"], ca_type: "Cash Div", ex_date: "2026-12-03", record_date: "2026-12-04", pay_date: "2027-01-29", event: "Interim", amount: 0.034, currency: "GBP", ratio: null, checked: false }
+        { name: "BRITISH LAND CO PLC", ric: "BLND.L", isin: "GB0001367019", fund_codes: ["112411", "112543", "300053"], ca_type: "Cash Div", ex_date: "2026-12-03", record_date: "2026-12-04", pay_date: "2027-01-15", event: "Interim", amount: 0.0166, currency: "GBP", ratio: null, checked: false },
+        { name: "BRITISH LAND CO PLC", ric: "BLND.L", isin: "GB0001367019", fund_codes: ["112411", "112543", "300053"], ca_type: "Cash Div", ex_date: "2026-12-03", record_date: "2026-12-04", pay_date: "2027-01-15", event: "Extra", amount: 0.1122, currency: "GBP", ratio: null, checked: false },
+        { name: "NEWRIVER REIT PLC", ric: "NRRT.L", isin: "GB00BD7XPJ64", fund_codes: ["112260", "112495", "112596", "300053", "300061"], ca_type: "Cash Div", ex_date: "2026-12-03", record_date: "2026-12-04", pay_date: "2027-01-29", event: "Interim", amount: 0.034, currency: "GBP", ratio: null, checked: false }
       ]
     };
 
@@ -626,7 +636,6 @@
     function normalizeFundCode(val) {
       const s = String(val ?? "").trim();
       if (!s) return "";
-      // "500111 (펀드명)" 또는 "500111_펀드명" 형태가 들어온 경우 앞쪽 펀드코드만 추출
       const m = s.match(/^([A-Za-z0-9]{4,12})(?:[\s(_-]|$)/);
       return m ? m[1] : s;
     }
