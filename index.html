@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>해외 CA </title>
+  <title>해외 CA</title>
   <style>
     :root {
       --bg-root: #191919;
@@ -352,9 +352,9 @@
     .funds-wrap {
       display: inline-flex;
       align-items: center;
+      flex-wrap: wrap;
       gap: 4px;
       min-width: 0;
-      overflow: hidden;
       margin-left: 2px;
       flex-shrink: 0;
     }
@@ -378,15 +378,69 @@
     .fund-more {
       display: inline-flex;
       align-items: center;
-      padding: 1.5px 5px;
+      padding: 1.5px 6px;
       border-radius: 4px;
-      background-color: #2A2A2A;
-      color: var(--text-secondary);
+      background-color: #2B2B2B;
+      border: 1px solid #3C3C3C;
+      color: #D4D4D8;
       font-size: 10.5px;
       font-weight: 600;
       white-space: nowrap;
       flex-shrink: 0;
-      cursor: help;
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.12s ease;
+    }
+
+    .fund-more:hover {
+      background-color: #383838;
+      border-color: #52525B;
+      color: #FFFFFF;
+    }
+
+    /* 커스텀 다크 툴팁 (노션 iframe에서도 0초 즉시 표시) */
+    .floating-tooltip {
+      position: fixed;
+      z-index: 9999;
+      display: none;
+      max-width: 320px;
+      padding: 7px 10px;
+      border-radius: 7px;
+      background-color: #141414;
+      border: 1px solid #3A3A3A;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65);
+      color: #F4F4F5;
+      font-size: 11px;
+      line-height: 1.45;
+      pointer-events: none;
+    }
+
+    .floating-tooltip.visible {
+      display: block;
+    }
+
+    .tooltip-header {
+      color: var(--text-secondary);
+      font-size: 10px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .tooltip-codes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .tooltip-code-pill {
+      padding: 1px 5px;
+      border-radius: 4px;
+      background-color: #252525;
+      border: 1px solid #363636;
+      color: #FFFFFF;
+      font-family: SFMono-Regular, Consolas, "Liberation Mono", Menlo, monospace;
+      font-size: 10.5px;
+      font-weight: 600;
     }
 
     .row-right {
@@ -517,7 +571,7 @@
   <div class="widget">
     <div class="header">
       <div class="header-left">
-        <span class="title">해외 CA </span>
+        <span class="title">해외 CA</span>
         <span class="base-badge" id="baseDateBadge" title="">통합명세부 기준일 <strong>--/--</strong></span>
         <a class="icon-btn" id="openPageLink" href="https://skyfs-acc.github.io/overseas-ca-widget/" target="_blank" rel="noopener noreferrer" title="새 탭에서 전체 페이지 열기" aria-label="새 탭에서 전체 페이지 열기">
           <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
@@ -556,16 +610,18 @@
     </div>
   </div>
 
+  <!-- 즉시 표시되는 커스텀 툴팁 -->
+  <div class="floating-tooltip" id="fundTooltip"></div>
+
   <script>
     const RAW_URL = "https://raw.githubusercontent.com/skyfs-acc/overseas-ca-widget/main/ca_widget_data.json";
     const DEFAULT_PAGE_URL = "https://skyfs-acc.github.io/overseas-ca-widget/";
 
     const MOCK_DATA = {
-      updated_at: "2026-12-04 12:30",
+      updated_at: "2026-12-04 12:45",
       base_date: "2026-12-03",
       items: [
         { name: "BRITISH LAND CO PLC", ric: "BLND.L", isin: "GB0001367019", fund_codes: ["112411", "112543", "300053"], ca_type: "Cash Div", ex_date: "2026-12-03", record_date: "2026-12-04", pay_date: "2027-01-15", event: "Interim", amount: 0.0166, currency: "GBP", ratio: null, checked: false },
-        { name: "BRITISH LAND CO PLC", ric: "BLND.L", isin: "GB0001367019", fund_codes: ["112411", "112543", "300053"], ca_type: "Cash Div", ex_date: "2026-12-03", record_date: "2026-12-04", pay_date: "2027-01-15", event: "Extra", amount: 0.1122, currency: "GBP", ratio: null, checked: false },
         { name: "NEWRIVER REIT PLC", ric: "NRRT.L", isin: "GB00BD7XPJ64", fund_codes: ["112260", "112495", "112596", "300053", "300061"], ca_type: "Cash Div", ex_date: "2026-12-03", record_date: "2026-12-04", pay_date: "2027-01-29", event: "Interim", amount: 0.034, currency: "GBP", ratio: null, checked: false }
       ]
     };
@@ -573,7 +629,8 @@
     let state = {
       data: null,
       activeTab: "week",
-      activePill: null
+      activePill: null,
+      expandedRows: new Set()
     };
 
     function getKstTodayStr() {
@@ -651,19 +708,29 @@
       return [...new Set(list)];
     }
 
-    function renderFundsHtml(item) {
+    function getRowKey(item, idx) {
+      return `${item.isin || item.ric || item.name}_${item.ex_date || ""}_${item.event || ""}_${idx}`;
+    }
+
+    function renderFundsHtml(item, rowKey) {
       const codes = parseFundCodes(item);
       if (codes.length === 0) return "";
-      const fullTitle = `보유 펀드코드 (${codes.length}개): ${codes.join(", ")}`;
-      const visible = codes.slice(0, 3);
+      const isExpanded = state.expandedRows.has(rowKey);
+      const visible = isExpanded ? codes : codes.slice(0, 3);
       const rest = codes.length - visible.length;
+      const joinedCodes = codes.join(",");
+
       const chips = visible
-        .map(c => `<span class="fund-chip" title="${escapeHtml(fullTitle)}">${escapeHtml(c)}</span>`)
+        .map(c => `<span class="fund-chip">${escapeHtml(c)}</span>`)
         .join("");
-      const more = rest > 0
-        ? `<span class="fund-more" title="${escapeHtml(fullTitle)}">+${rest}</span>`
-        : "";
-      return `<div class="funds-wrap">${chips}${more}</div>`;
+
+      let toggleBtn = "";
+      if (codes.length > 3) {
+        const label = isExpanded ? "접기" : `+${rest}`;
+        toggleBtn = `<button type="button" class="fund-more" data-row-key="${escapeHtml(rowKey)}" data-codes="${escapeHtml(joinedCodes)}">${label}</button>`;
+      }
+
+      return `<div class="funds-wrap">${chips}${toggleBtn}</div>`;
     }
 
     function getBarColorClass(item, baseDate, kstToday) {
@@ -750,7 +817,8 @@
 
       const checkSvg = `<svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="margin-left: 2px;"><polyline points="20 6 9 17 4 12"/></svg>`;
 
-      container.innerHTML = filtered.map(item => {
+      container.innerHTML = filtered.map((item, idx) => {
+        const rowKey = getRowKey(item, idx);
         const barCls = getBarColorClass(item, baseDate, kstToday);
         const caType = resolveCaType(item);
         const caCls = isNonCashType(caType) ? "ca-other" : "ca-cash";
@@ -765,7 +833,7 @@
         const isinMarkup = item.isin && String(item.isin).trim()
           ? `<span class="isin-badge">${escapeHtml(item.isin)}</span>`
           : "";
-        const fundsMarkup = renderFundsHtml(item);
+        const fundsMarkup = renderFundsHtml(item, rowKey);
 
         return `
           <div class="row ${item.checked ? "checked" : ""}">
@@ -791,6 +859,71 @@
         `;
       }).join("");
     }
+
+    // 커스텀 툴팁 위치 계산 및 표시
+    const tooltipEl = document.getElementById("fundTooltip");
+    const listContainerEl = document.getElementById("listContainer");
+
+    function showFundTooltip(target) {
+      const rawCodes = target.dataset.codes || "";
+      const codes = rawCodes.split(",").filter(Boolean);
+      if (codes.length === 0) return;
+
+      tooltipEl.innerHTML = `
+        <div class="tooltip-header">전체 보유 펀드코드 (${codes.length}개 · 클릭 시 펼치기)</div>
+        <div class="tooltip-codes">
+          ${codes.map(c => `<span class="tooltip-code-pill">${escapeHtml(c)}</span>`).join("")}
+        </div>
+      `;
+      tooltipEl.classList.add("visible");
+
+      const rect = target.getBoundingClientRect();
+      const tipRect = tooltipEl.getBoundingClientRect();
+
+      let left = rect.left;
+      if (left + tipRect.width > window.innerWidth - 10) {
+        left = window.innerWidth - tipRect.width - 10;
+      }
+      if (left < 10) left = 10;
+
+      let top = rect.bottom + 6;
+      if (top + tipRect.height > window.innerHeight - 10) {
+        top = rect.top - tipRect.height - 6;
+      }
+
+      tooltipEl.style.left = `${left}px`;
+      tooltipEl.style.top = `${top}px`;
+    }
+
+    function hideFundTooltip() {
+      tooltipEl.classList.remove("visible");
+    }
+
+    listContainerEl.addEventListener("mouseover", (e) => {
+      const moreBtn = e.target.closest(".fund-more");
+      if (moreBtn) {
+        showFundTooltip(moreBtn);
+      } else {
+        hideFundTooltip();
+      }
+    });
+
+    listContainerEl.addEventListener("mouseleave", hideFundTooltip);
+    listContainerEl.addEventListener("scroll", hideFundTooltip);
+
+    listContainerEl.addEventListener("click", (e) => {
+      const moreBtn = e.target.closest(".fund-more");
+      if (!moreBtn) return;
+      const key = moreBtn.dataset.rowKey;
+      if (!key) return;
+      hideFundTooltip();
+      if (state.expandedRows.has(key)) {
+        state.expandedRows.delete(key);
+      } else {
+        state.expandedRows.add(key);
+      }
+      render();
+    });
 
     async function loadData() {
       const btn = document.getElementById("refreshBtn");
